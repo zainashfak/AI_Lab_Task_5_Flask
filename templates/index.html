@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Enter your details</h2>
+  {% if errors %}
+  <div class="error" role="alert"><strong>Please fix the following:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <form method="post" action="{{ url_for('predict') }}" novalidate>
+    <label>Age (18-100)
+      <input type="number" name="age" value="{{ values.get('age', '') }}" placeholder="e.g. 35"></label>
+    <label>Sex
+      <select name="sex">
+        <option value="">-- select --</option>
+        {% for s in sexes %}<option value="{{ s }}" {{ 'selected' if values.get('sex') == s }}>{{ s|capitalize }}</option>{% endfor %}
+      </select></label>
+    <label>BMI (10-60)
+      <input type="number" step="0.1" name="bmi" value="{{ values.get('bmi', '') }}" placeholder="e.g. 27.5"></label>
+    <label>Number of children (0-10)
+      <input type="number" name="children" value="{{ values.get('children', '') }}" placeholder="e.g. 2"></label>
+    <label>Smoker
+      <select name="smoker">
+        <option value="">-- select --</option>
+        {% for s in smokers %}<option value="{{ s }}" {{ 'selected' if values.get('smoker') == s }}>{{ s|capitalize }}</option>{% endfor %}
+      </select></label>
+    <label>Region
+      <select name="region">
+        <option value="">-- select --</option>
+        {% for r in regions %}<option value="{{ r }}" {{ 'selected' if values.get('region') == r }}>{{ r|capitalize }}</option>{% endfor %}
+      </select></label>
+    <button type="submit">Predict charges</button>
+  </form>
+</section>
+{% endblock %}

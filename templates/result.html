@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Prediction result</h2>
+  <p class="big">Estimated yearly medical charges</p>
+  <p class="amount">${{ charges }}</p>
+  <h3>Your input</h3>
+  <table>
+    <tr><th>Age</th><td>{{ values.age }}</td></tr>
+    <tr><th>Sex</th><td>{{ values.sex|capitalize }}</td></tr>
+    <tr><th>BMI</th><td>{{ values.bmi }}</td></tr>
+    <tr><th>Children</th><td>{{ values.children }}</td></tr>
+    <tr><th>Smoker</th><td>{{ values.smoker|capitalize }}</td></tr>
+    <tr><th>Region</th><td>{{ values.region|capitalize }}</td></tr>
+  </table>
+  <p class="note">This is an educational estimate from a neural network, not real insurance advice.</p>
+  <a class="btn" href="{{ url_for('home') }}">&larr; Make another prediction</a>
+</section>
+{% endblock %}
